@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pass4Paws — Their Little Book of Health, Care &amp; Adventures</title>
+  <meta name="description" content="A warm, offline-ready digital pet passport for dogs and cats. Scan vet booklets with Smart Camera AI, track vaccines, active care, and special conditions, and share bilingual English / ខ្មែរ QR passes on Telegram." />
+  <meta name="theme-color" content="#FCF8F1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)" />
+
+  <link rel="canonical" href="https://pass4paws.github.io/" />
+
+  <!-- OpenGraph / Telegram Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pass4paws.github.io/" />
+  <meta property="og:title" content="Pass4Paws — Digital Pet Passport" />
+  <meta property="og:description" content="Keep your dog or cat's vaccines, active care, and special conditions safe on your phone — offline-ready, Smart Camera AI scan, bilingual EN / ខ្មែរ, and QR / Telegram sharing." />
+  <meta property="og:image" content="https://pass4paws.github.io/assets/hero-pets.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+  <!-- Fonts: Plus Jakarta Sans + Noto Sans Khmer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Apply saved theme before paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('pass4paws_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Sticky Warm Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Pass4Paws Home">
+        <img src="assets/icon.svg" alt="" class="brand-icon" width="38" height="38" />
+        <div class="brand-text">
+          <span class="brand-name">Pass4Paws</span>
+          <span class="brand-sub" data-i18n="navTag">for happy, healthy pets</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#meet" data-i18n="navMeet">Meet Kla &amp; Malis</a>
+        <a href="#smart-camera" data-i18n="navCamera">Smart Camera</a>
+        <a href="#moments" data-i18n="navMoments">Everyday Moments</a>
+        <a href="#community" data-i18n="navHome">Made for Pet Parents</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-theme" class="pill-btn icon-only" aria-label="Toggle color theme" title="Switch light / dark theme">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+        </button>
+        <button type="button" id="btn-lang" class="pill-btn lang-btn" aria-label="Switch language">
+          EN ⇄ ខ្មែរ
+        </button>
+        <a href="#start" class="cta-btn cta-apricot header-cta" data-app-link data-i18n="navCta">
+          Open Pass4Paws
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span aria-hidden="true">🐾</span>
+            <span data-i18n="heroPill">A digital pet passport made with love in Cambodia</span>
+          </div>
+
+          <h1 class="hero-title kh-safe" data-i18n="heroTitle">
+            Their little book of <span class="accent-warm">health, care</span> &amp; adventures.
+          </h1>
+
+          <p class="hero-desc kh-safe" data-i18n="heroDesc">
+            Keep your dog or cat’s vaccines, active care, and special conditions cozy in one digital passport—snap a photo of their vet booklet with Smart Camera, and keep it ready offline everywhere.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#start" class="cta-btn cta-navy" data-app-link>
+              <span aria-hidden="true">🐾</span>
+              <span data-i18n="heroBtn">Make Your Pet’s Passport</span>
+            </a>
+            <a href="#meet" class="text-link" data-i18n="heroLink">
+              Peek at Kla &amp; Malis ↓
+            </a>
+          </div>
+
+          <div class="hero-reassurance">
+            <div class="avatar-stack" aria-hidden="true">
+              <img src="assets/pet-kla.jpg" alt="" width="38" height="38" />
+              <img src="assets/pet-malis.jpg" alt="" width="38" height="38" />
+            </div>
+            <p class="reassurance-text" data-i18n="heroNote">
+              Free • Add to Home Screen (iOS &amp; Android) • Works offline • <strong>EN ⇄ ខ្មែរ</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Sunlit Hero Photo -->
+        <div class="hero-visual">
+          <div class="hero-photo-frame polaroid-shadow">
+            <img
+              src="assets/hero-pets.jpg"
+              alt="A happy dog and cozy ginger cat resting together in warm morning sunlight"
+              class="hero-photo"
+              width="1280"
+              height="720"
+            />
+            <div class="hero-photo-vignette" aria-hidden="true"></div>
+
+            <div class="floating-badge">
+              <span class="floating-check" aria-hidden="true">✓</span>
+              <div class="floating-badge-text">
+                <strong data-i18n="heroBadgeTitle">Vaccines &amp; Active Care Up to Date</strong>
+                <span data-i18n="heroBadgeSub">Offline QR Pass • Ready for Dr. Sokha</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="passport-stamp" aria-hidden="true">
+            <span class="stamp-top">PASS4PAWS</span>
+            <span class="stamp-paw">🐾</span>
+            <span class="stamp-bottom">GOOD BOY</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gentle Paw Trail Divider -->
+    <div class="paw-divider" aria-hidden="true">
+      <span>🐾</span>
+      <span>🐾</span>
+      <span>🐾</span>
+      <span>🐾</span>
+      <span>🐾</span>
+    </div>
+
+    <!-- 2. Interactive Keepsake Tabletop: Meet Kla & Malis (Matches Updated Digital Passport Card) -->
+    <section id="meet" class="section-meet">
+      <div class="container">
+        <div class="section-head center">
+          <p class="section-eyebrow warm" data-i18n="meetEyebrow">Flip through a real Digital Passport</p>
+          <h2 class="section-title kh-safe" data-i18n="meetTitle">Meet Kla &amp; Malis</h2>
+          <p class="section-subtitle kh-safe" data-i18n="meetDesc">
+            Tap a Polaroid to see the redesigned Pass4Paws Digital Passport—complete with vitals, MRZ microchip band, vaccine status, active care, and special conditions.
+          </p>
+        </div>
+
+        <div class="tabletop">
+          <!-- Left: Polaroid Pet Pickers -->
+          <div class="polaroid-list" role="tablist" aria-label="Sample pets">
+            <button
+              type="button"
+              id="polaroid-kla"
+              class="polaroid-card active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="passport-panel"
+              data-pet="kla"
+            >
+              <img src="assets/pet-kla.jpg" alt="Kla, a smiling tan Cambodian Razorback dog" class="polaroid-img" width="120" height="120" />
+              <div class="polaroid-info">
+                <div class="polaroid-top">
+                  <span class="polaroid-name">Kla • ខ្លា</span>
+                  <span class="status-pill green" data-i18n="statusProtected">Up to Date</span>
+                </div>
+                <div class="polaroid-breed">Cambodian Razorback • 3 yrs</div>
+                <div class="polaroid-quote" data-i18n="klaQuote">“Loves belly rubs &amp; dried fish”</div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              id="polaroid-malis"
+              class="polaroid-card"
+              role="tab"
+              aria-selected="false"
+              aria-controls="passport-panel"
+              data-pet="malis"
+            >
+              <img src="assets/pet-malis.jpg" alt="Malis, a cozy ginger-and-white domestic shorthair cat" class="polaroid-img" width="120" height="120" />
+              <div class="polaroid-info">
+                <div class="polaroid-top">
+                  <span class="polaroid-name">Malis • ម្លិះ</span>
+                  <span class="status-pill amber" data-i18n="statusSoon">Due in 6d</span>
+                </div>
+                <div class="polaroid-breed">Ginger Shorthair • 2 yrs</div>
+                <div class="polaroid-quote" data-i18n="malisQuote">“Professional sunbeam napper”</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right: 1:1 Replica of the Real Pass4Paws PassportCard -->
+          <div id="passport-panel" class="passport-wrap" role="tabpanel">
+            <article class="passport-card">
+              <!-- Official Digital Passport Bio-Data Cover -->
+              <div class="passport-header">
+                <div class="passport-ring-outer" aria-hidden="true"></div>
+                <div class="passport-ring-inner" aria-hidden="true"></div>
+                <div class="passport-microdots" aria-hidden="true"></div>
+
+                <!-- Passport Top Foil Header Strip -->
+                <div class="passport-top-strip">
+                  <div class="passport-crest">
+                    <span class="crest-badge" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+                    </span>
+                    <span>DIGITAL PASSPORT</span>
+                  </div>
+                  <div class="passport-top-right">
+                    <span id="card-status" class="passport-status green">
+                      <span class="status-dot"></span>
+                      <span id="card-status-label">Up to Date</span>
+                    </span>
+                    <span class="header-icon-btn gold" title="QR Pass" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+                    </span>
+                    <span class="header-icon-btn" title="Edit Pet" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Passport Bio-Data Section (Portrait 5:6 + Official Fields) -->
+                <div class="passport-biodata">
+                  <div class="passport-identity">
+                    <div class="passport-portrait-frame">
+                      <img id="card-photo" src="assets/pet-kla.jpg" alt="Kla" class="passport-avatar" width="64" height="78" />
+                    </div>
+                    <div class="passport-id-text">
+                      <div class="field-micro" data-i18n="cardFieldName">NAME</div>
+                      <h3 id="card-name">Kla (ខ្លា)</h3>
+                      <p id="card-breed" class="breed-line">Cambodian Razorback</p>
+                      <div id="card-neutered" class="neutered-line">Spayed / Neutered</div>
+                    </div>
+                  </div>
+
+                  <!-- Typographic Vitals Row -->
+                  <div class="vitals-row">
+                    <div class="vital-cell">
+                      <div class="vital-label" data-i18n="vitalAge">Age</div>
+                      <div id="card-age" class="vital-val">3y 2m</div>
+                    </div>
+                    <div class="vital-cell">
+                      <div class="vital-label" data-i18n="vitalWeight">Weight</div>
+                      <div id="card-weight" class="vital-val">18.4 kg</div>
+                    </div>
+                    <div class="vital-cell">
+                      <div class="vital-label" data-i18n="vitalSex">Sex</div>
+                      <div id="card-sex" class="vital-val">Male</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Authentic Machine-Readable Zone (MRZ) Microchip Band -->
+                <div class="mrz-band">
+                  <div class="mrz-left">
+                    <span class="mrz-prefix">P&lt;ID</span>
+                    <code id="card-chip" class="mrz-code">900 118 004 291 082</code>
+                  </div>
+                  <button type="button" id="btn-copy-chip" class="mrz-copy-btn" title="Copy microchip number">
+                    <span id="chip-copy-icon" class="mrz-copy-icon" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    </span>
+                    <span id="chip-copy-feedback">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Perforated Passport Seam -->
+              <div class="passport-seam" aria-hidden="true">
+                <span class="seam-notch left"></span>
+                <span class="seam-line"></span>
+                <span class="seam-notch right"></span>
+              </div>
+
+              <!-- Fixed-Height 3-Section Clinical Body (Always 3 Equal Rows) -->
+              <div class="clinical-rows">
+                <!-- Section 1 (Priority): Vaccine / Booster Status -->
+                <div class="clinical-row">
+                  <div class="clinical-left">
+                    <span id="row-vax-icon" class="row-icon emerald" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg>
+                    </span>
+                    <div class="clinical-text">
+                      <div id="card-next-vax-name" class="clinical-title">Rabies (Annual)</div>
+                      <div id="card-next-vax-sub" class="clinical-sub">Next booster · 28/04/2027</div>
+                    </div>
+                  </div>
+                  <span id="card-next-vax-badge" class="countdown-badge emerald">142 days left</span>
+                </div>
+
+                <!-- Section 2: Active Care -->
+                <div class="clinical-row">
+                  <div class="clinical-left">
+                    <span id="row-care-icon" class="row-icon sky" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+                    </span>
+                    <div class="clinical-text">
+                      <div id="card-care-title" class="clinical-title">Annual Wellness Check</div>
+                      <div id="card-care-sub" class="clinical-sub">Active Care · Heartworm chew (monthly)</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 3: Special Conditions -->
+                <div class="clinical-row conditions-row">
+                  <div id="card-conditions-heading" class="conditions-label" data-i18n="cardConditionsLabel">SPECIAL CONDITIONS</div>
+                  <div id="card-conditions-pills" class="conditions-pills">
+                    <span class="cond-pill severe"><span class="cond-dot"></span><span>Chicken protein</span></span>
+                    <span class="cond-pill">Sensitive skin</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Unified Fixed-Height Pass Action Footer -->
+              <div class="passport-footer-actions" aria-hidden="true">
+                <div class="pass-action">
+                  <svg class="pass-svg emerald" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>
+                  <span data-i18n="actVaccine">Log Vaccine</span>
+                </div>
+                <div class="pass-action">
+                  <svg class="pass-svg sky" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+                  <span data-i18n="actCheckup">Log Checkup</span>
+                </div>
+                <div class="pass-action">
+                  <svg class="pass-svg gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                  <span data-i18n="actShare">Share Passport</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. New Highlight: Smart Camera (Multi-Page Booklet Scanner) -->
+    <section id="smart-camera" class="section-camera">
+      <div class="container">
+        <div class="camera-card">
+          <div class="camera-copy">
+            <div class="eyebrow-pill camera-pill">
+              <span aria-hidden="true">✨</span>
+              <span data-i18n="camBadge">New • Smart Camera</span>
+            </div>
+            <h2 class="section-title sm kh-safe" data-i18n="camTitle">Snap their paper booklet. Pass4Paws sorts the rest.</h2>
+            <p class="section-subtitle kh-safe" data-i18n="camDesc">
+              Point the floating Smart Camera at one or more pages of your vet booklet or vaccine stickers. It automatically matches the right pet—or creates a brand-new profile—and pulls out vaccines, checkups, and special conditions for you to review in one tap.
+            </p>
+            <div class="camera-chips">
+              <span class="cam-chip" data-i18n="camChip1">✓ Auto-matches your pet</span>
+              <span class="cam-chip" data-i18n="camChip2">✓ Multi-page booklet scan</span>
+              <span class="cam-chip" data-i18n="camChip3">✓ Vaccines, checkups &amp; conditions</span>
+            </div>
+          </div>
+
+          <!-- Warm Visual Preview of Smart Scan Review -->
+          <div class="camera-preview" aria-label="Smart Scan Review preview">
+            <div class="scan-sheet">
+              <div class="scan-sheet-head">
+                <span class="scan-title" data-i18n="scanReviewTitle">Smart Scan Review</span>
+                <span class="scan-matched" data-i18n="scanMatched">Matched: Kla • ខ្លា</span>
+              </div>
+              <div class="scan-items">
+                <div class="scan-item">
+                  <span class="scan-dot green"></span>
+                  <div class="scan-item-body">
+                    <strong>Nobivac® Rabies</strong>
+                    <span>Lot A419B02 · Next due 28 Apr 2027</span>
+                  </div>
+                  <span class="scan-check">✓</span>
+                </div>
+                <div class="scan-item">
+                  <span class="scan-dot sky"></span>
+                  <div class="scan-item-body">
+                    <strong>Annual Wellness Checkup</strong>
+                    <span>VSL Vet · 18.4 kg · Healthy coat</span>
+                  </div>
+                  <span class="scan-check">✓</span>
+                </div>
+                <div class="scan-item">
+                  <span class="scan-dot warm"></span>
+                  <div class="scan-item-body">
+                    <strong>Special Condition: Chicken protein</strong>
+                    <span>Mild allergy noted on clinic card</span>
+                  </div>
+                  <span class="scan-check">✓</span>
+                </div>
+              </div>
+              <div class="scan-save-bar" data-i18n="scanSaveBtn">Save 3 Selected Records →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Everyday Pet Moments -->
+    <section id="moments" class="section-moments">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow sage" data-i18n="momEyebrow">Built for real life with pets</p>
+          <h2 class="section-title kh-safe" data-i18n="momTitle">Less paperwork. More belly rubs.</h2>
+        </div>
+
+        <div class="moments-grid">
+          <article class="moment-card">
+            <div class="moment-icon warm-tint" aria-hidden="true">💉</div>
+            <h3 class="kh-safe" data-i18n="m1Title">One-tap pills for Rabies, Core, Flea &amp; Deworming</h3>
+            <p class="kh-safe" data-i18n="m1Desc">
+              Pick Rabies, Core, Flea &amp; Tick, or Deworming in one tap—or type with instant auto-suggest. Pass4Paws remembers past doses to suggest the right next due date with Quick set interval chips.
+            </p>
+            <div class="care-pills-preview" aria-hidden="true">
+              <span class="care-pill active">Rabies</span>
+              <span class="care-pill">Core</span>
+              <span class="care-pill">Flea &amp; Tick</span>
+              <span class="care-pill">Deworming</span>
+            </div>
+          </article>
+
+          <article class="moment-card">
+            <div class="moment-icon sage-tint" aria-hidden="true">📱</div>
+            <h3 class="kh-safe" data-i18n="m2Title">Add to Home Screen — no app store needed</h3>
+            <p class="kh-safe" data-i18n="m2Desc">
+              Install Pass4Paws right from Safari or Chrome in seconds for 100% offline access at clinics &amp; borders, with instant click-to-update releases whenever new features drop.
+            </p>
+          </article>
+
+          <article class="moment-card">
+            <div class="moment-icon gold-tint" aria-hidden="true">🔔</div>
+            <h3 class="kh-safe" data-i18n="m3Title">Gentle nudges before booster day</h3>
+            <p class="kh-safe" data-i18n="m3Desc">
+              Life gets busy. We’ll send you a friendly reminder 30 days and 7 days before Rabies, DHPP, FVRCP, or deworming is due—and float urgent pets to the front of your deck.
+            </p>
+          </article>
+
+          <article class="moment-card">
+            <div class="moment-icon sky-tint" aria-hidden="true">✈️</div>
+            <h3 class="kh-safe" data-i18n="m4Title">Instant QR Pass, Telegram link &amp; PDF</h3>
+            <p class="kh-safe" data-i18n="m4Desc">
+              Show your pet’s QR Pass right from the card, send a bilingual English / ខ្មែរ link on Telegram for groomers &amp; pet hotels, or export a print-ready PDF for flights.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Made for Pet Parents in Cambodia -->
+    <section id="community" class="section-community">
+      <div class="container">
+        <div class="community-card">
+          <div class="community-copy">
+            <p class="section-eyebrow gold" data-i18n="commEyebrow">Cambodia-first • Global-ready</p>
+            <h2 class="section-title sm kh-safe" data-i18n="commTitle">From Phnom Penh vet clinics to flights abroad</h2>
+            <p class="section-subtitle kh-safe" data-i18n="commDesc">
+              Pre-loaded with local Cambodian breeds and vaccines, instant English &amp; ខ្មែរ switching, pull-to-refresh syncing, and print-ready PDFs wherever your adventures go.
+            </p>
+          </div>
+          <div class="travel-stamps" aria-hidden="true">
+            <span class="travel-stamp navy">🇰🇭 PHNOM PENH</span>
+            <span class="travel-stamp sage">✓ VACCINATED</span>
+            <span class="travel-stamp warm">EN ⇄ ខ្មែរ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Warm Final CTA -->
+    <section id="start" class="section-cta">
+      <div class="container">
+        <div class="final-cta-card">
+          <div class="final-cta-border" aria-hidden="true"></div>
+          <div class="final-cta-inner">
+            <div class="final-avatars" aria-hidden="true">
+              <img src="assets/pet-kla.jpg" alt="" width="64" height="64" />
+              <img src="assets/pet-malis.jpg" alt="" width="64" height="64" />
+            </div>
+
+            <h2 class="kh-safe" data-i18n="ctaTitle">Give your best friend a passport of their own.</h2>
+            <p class="kh-safe" data-i18n="ctaDesc">
+              Takes less than a minute. Free for pet parents, works offline right from your phone’s home screen.
+            </p>
+
+            <div class="final-cta-buttons">
+              <a href="https://app.pass4paws.com" class="cta-btn cta-apricot lg" data-app-link data-i18n="ctaPrimary">
+                🐾 Create Free Passport
+              </a>
+              <a href="https://app.pass4paws.com" class="cta-btn cta-ghost lg" data-app-link data-i18n="ctaSecondary">
+                Try Demo with Kla &amp; Malis
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Simple Warm Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span aria-hidden="true">🐾</span>
+        <span data-i18n="footerTag">Pass4Paws — Made with love for pets &amp; their humans</span>
+      </div>
+      <div class="footer-links">
+        <a href="#meet" data-i18n="footerSample">Sample Passports</a>
+        <a href="#smart-camera" data-i18n="navCamera">Smart Camera</a>
+        <a href="#moments" data-i18n="footerMoments">How It Helps</a>
+        <a href="#start" data-app-link data-i18n="footerOpen">Open App</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
